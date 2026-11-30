@@ -74,7 +74,7 @@ TIMEOUT_RENTREE = 10,0 s.
 **Sécurité (contre-mesure implémentée)** : le bornage des consignes se fait à
 deux niveaux.
 
-- **Dans l'automate** ([`server.py`](../server.py), `lire_parametres`) : les deux
+- **Dans l'automate** ([`server.py`](../plc/server.py), `lire_parametres`) : les deux
   timeouts sont forcés à **au moins 1 s** (`max(1.0, …)`). Un réglage trop court
   — ou une écriture malveillante à 0 — ne peut donc pas mettre la machine en
   défaut permanent. C'est la contre-mesure embarquée côté procédé.

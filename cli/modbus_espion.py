@@ -51,10 +51,7 @@ def decoder(trame: bytes, sens: str) -> str:
     transaction, protocole, longueur, unite = struct.unpack(">HHHB", trame[:7])
     fc = trame[7]
     pdu = trame[8:]
-    texte = [
-        f"MBAP : transaction={transaction} protocole={protocole} "
-        f"longueur={longueur} unit id={unite}"
-    ]
+    texte = [(f"MBAP : transaction={transaction} protocole={protocole} longueur={longueur} unit id={unite}")]
     if fc & 0x80:
         code = pdu[0] if pdu else "?"
         texte.append(f"FC {fc & 0x7F} : REPONSE D'ERREUR (exception {code})")
@@ -83,11 +80,7 @@ async def relayer(source, destination, sens: str, journal: Path) -> None:
             reste = await source.readexactly(longueur - 1)
             trame = entete + reste
             fleche = "CLIENT -> AUTOMATE" if sens == "requete" else "AUTOMATE -> CLIENT"
-            bloc = (
-                f"[{heure()}] {fleche}\n"
-                f"      hex  : {trame.hex(' ')}\n"
-                f"      {decoder(trame, sens)}\n"
-            )
+            bloc = f"[{heure()}] {fleche}\n      hex  : {trame.hex(' ')}\n      {decoder(trame, sens)}\n"
             print(bloc, flush=True)
             with journal.open("a", encoding="utf-8") as f:
                 f.write(bloc + "\n")
@@ -100,12 +93,10 @@ async def relayer(source, destination, sens: str, journal: Path) -> None:
 
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ecoute", type=int, default=5020, help="port d'ecoute du relais (defaut 5020)")
     parser.add_argument("--automate", type=int, default=502, help="port de l'automate simule (defaut 502)")
-    parser.add_argument("--journal", default="docs/captures/trames.txt",
-                        help="fichier ou enregistrer les trames")
+    parser.add_argument("--journal", default="docs/captures/trames.txt", help="fichier ou enregistrer les trames")
     args = parser.parse_args()
 
     journal = Path(args.journal)

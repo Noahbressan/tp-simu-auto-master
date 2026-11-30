@@ -12,7 +12,7 @@ construit donc un SimDevice et on garde une référence directe au
 ModbusTcpServer, dont async_getValues / async_setValues donnent accès aux
 registres depuis la boucle de simulation.
 
-Usage : python server.py [port]   (port 502 par défaut)
+Usage : python plc/server.py [port]   (port 502 par défaut)
 """
 
 import asyncio

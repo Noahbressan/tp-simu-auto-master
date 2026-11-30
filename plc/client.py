@@ -3,7 +3,7 @@
 Lance un cycle automatique, demande l'arrêt en fin de cycle puis suit le
 retour au repos. Toutes les adresses viennent de ``tp_simu_auto.modbus_map``.
 
-Usage : python client.py [port]   (port 502 par défaut)
+Usage : python plc/client.py [port]   (port 502 par défaut)
 """
 
 import sys

@@ -24,9 +24,9 @@ npm.cmd install node-red-contrib-modbus @flowfuse/node-red-dashboard
 
 ## Mise en route
 
-1. Lancer l'automate simulé (à la racine du projet) : `uv run python server.py`
+1. Lancer l'automate simulé (à la racine du projet) : `uv run python plc/server.py`
 2. Lancer Node-RED : `node-red.cmd`
-3. Ouvrir http://localhost:1880, menu ☰ → **Import** → choisir `node-red/flows.json`
+3. Ouvrir http://localhost:1880, menu ☰ → **Import** → choisir `nodered/flows.json`
    → **Import** → **Deploy**.
 4. Ouvrir l'écran : http://localhost:1880/dashboard/verin
 

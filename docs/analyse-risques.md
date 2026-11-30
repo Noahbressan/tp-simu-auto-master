@@ -44,7 +44,7 @@ placé sur le chemin réseau. Il écoute sur un port, relaie vers l'automate et
 
 ```
 # Terminal 1 : l'automate
-uv run python server.py
+uv run python plc/server.py
 
 # Terminal 2 : le relais (écoute 5020, relaie vers l'automate 502)
 uv run python cli/modbus_espion.py
@@ -98,7 +98,7 @@ vulnérable à l'écoute et à la falsification.
 ## 5. Contre-mesure implémentée dans le projet
 
 La dernière ligne du tableau est **déjà en place** dans cet automate. Dans
-[`server.py`](../server.py), la fonction `lire_parametres` force les deux
+[`server.py`](../plc/server.py), la fonction `lire_parametres` force les deux
 temporisations de timeout à au moins 1 seconde :
 
 ```python

@@ -66,13 +66,9 @@ class Verin:
             return
         facteur = self.FACTEUR_PRESSION_BASSE if self.pression_basse else 1.0
         if y1:
-            self.position_mm = min(
-                self.course_mm, self.position_mm + self.vitesse_sortie_mm_s * facteur * dt
-            )
+            self.position_mm = min(self.course_mm, self.position_mm + self.vitesse_sortie_mm_s * facteur * dt)
         else:
-            self.position_mm = max(
-                0.0, self.position_mm - self.vitesse_rentree_mm_s * facteur * dt
-            )
+            self.position_mm = max(0.0, self.position_mm - self.vitesse_rentree_mm_s * facteur * dt)
 
 
 @dataclass
@@ -221,9 +217,7 @@ class Automate:
 
     def _surveiller_mouvement(self, dt: float, position_avant: float) -> None:
         """Détecte un vérin commandé qui ne bouge pas (blocage mécanique)."""
-        commande = (self.y1 and position_avant < self.verin.course_mm) or (
-            self.y2 and position_avant > 0.0
-        )
+        commande = (self.y1 and position_avant < self.verin.course_mm) or (self.y2 and position_avant > 0.0)
         if commande and self.verin.position_mm == position_avant:
             self._temps_sans_mouvement += dt
             if self._temps_sans_mouvement >= self.parametres.delai_blocage_s:

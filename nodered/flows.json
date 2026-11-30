@@ -4,12 +4,12 @@
         "type": "tab",
         "label": "Supervision VR-01",
         "disabled": false,
-        "info": "Supervision du vérin VR-01 (automate simulé : server.py).\nTable Modbus : src/tp_simu_auto/modbus_map.py\n\n- Lectures cycliques : coils 0-8, discrete inputs 0-6, input registers 0-5 (200 ms), holding registers 0-2 (1 s)\n- « Modèle supervision » : alarmes, journal, actions opérateur -> écritures Modbus\n- « Écran de supervision » : interface opérateur (ui-template)"
+        "info": "Supervision du vérin VR-01 (automate simulé : plc/server.py).\nTable Modbus : src/tp_simu_auto/modbus_map.py\n\n- Lectures cycliques : coils 0-8, discrete inputs 0-6, input registers 0-5 (200 ms), holding registers 0-2 (1 s)\n- « Modèle supervision » : alarmes, journal, actions opérateur -> écritures Modbus\n- « Écran de supervision » : interface opérateur (ui-template)"
     },
     {
         "id": "cfg_modbus",
         "type": "modbus-client",
-        "name": "Automate (server.py)",
+        "name": "Automate (plc/server.py)",
         "clienttype": "tcp",
         "bufferCommands": true,
         "stateLogEnabled": false,

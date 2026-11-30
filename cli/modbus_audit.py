@@ -180,10 +180,7 @@ def cmd_identify(client, args, journal: Journal) -> None:
             journal.ecrire(f"    {nom:<26} : {taille} objets accessibles (adresses 0..{taille - 1})")
         else:
             journal.ecrire(f"    {nom:<26} : aucune reponse")
-    journal.ecrire(
-        "    Constat : la cartographie memoire se deduit entierement sans mot "
-        "de passe ni documentation."
-    )
+    journal.ecrire("    Constat : la cartographie memoire se deduit entierement sans mot de passe ni documentation.")
 
 
 # --------------------------------------------------------------------------
@@ -209,9 +206,7 @@ def afficher_etat(client, journal: Journal) -> None:
     actifs_di = [NOMS_DI[i] for i, b in enumerate(di.bits[: mm.NB_DI]) if b]
     journal.ecrire(f"    coils actifs : {', '.join(actifs_co) or 'aucun'}")
     journal.ecrire(f"    entrees a 1  : {', '.join(actifs_di) or 'aucune'}")
-    params = ", ".join(
-        f"{NOMS_HR[i]}={v}" for i, v in enumerate(hr.registers[: mm.NB_HR])
-    )
+    params = ", ".join(f"{NOMS_HR[i]}={v}" for i, v in enumerate(hr.registers[: mm.NB_HR]))
     journal.ecrire(f"    parametres   : {params}")
 
 
@@ -317,10 +312,14 @@ def construire_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--host", default="127.0.0.1", help="adresse de l'automate (defaut 127.0.0.1)")
     parser.add_argument("--port", type=int, default=mm.MODBUS_PORT, help=f"port TCP (defaut {mm.MODBUS_PORT})")
-    parser.add_argument("--allow", nargs="*", default=[], metavar="IP",
-                        help="adresses supplementaires autorisees (reseau de TP)")
-    parser.add_argument("--log", default=str(LOG_PAR_DEFAUT), metavar="FICHIER",
-                        help="fichier de journal horodate")
+    parser.add_argument(
+        "--allow",
+        nargs="*",
+        default=[],
+        metavar="IP",
+        help="adresses supplementaires autorisees (reseau de TP)",
+    )
+    parser.add_argument("--log", default=str(LOG_PAR_DEFAUT), metavar="FICHIER", help="fichier de journal horodate")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("identify", help="sonder les blocs accessibles (reconnaissance)")

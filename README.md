@@ -80,8 +80,9 @@ tp-simu-auto/
 ├── README.md                  ← ce document
 ├── pyproject.toml             ← projet Python (dépendance : pymodbus)
 ├── uv.lock                    ← versions exactes des dépendances
-├── server.py                  ← serveur Modbus TCP = l'automate simulé
-├── client.py                  ← client Modbus de test (sans IHM)
+├── plc/
+│   ├── server.py              ← serveur Modbus TCP = l'automate simulé
+│   └── client.py              ← client Modbus de test (sans IHM)
 ├── src/tp_simu_auto/
 │   ├── modbus_map.py          ← table d'échange Modbus (adresses, échelles)
 │   └── automate.py            ← modèle du vérin + logique de commande
@@ -90,10 +91,11 @@ tp-simu-auto/
 │   └── modbus_espion.py       ← relais qui affiche les trames Modbus en clair
 ├── docs/
 │   ├── cartographie-memoire.md ← référence d'adressage Modbus
-│   └── analyse-risques.md      ← scénarios d'attaque et contre-mesures
+│   ├── analyse-risques.md      ← scénarios d'attaque et contre-mesures
+│   └── captures/               ← captures d'écran (preuve des trames en clair)
 ├── tests/
 │   └── test_automate.py       ← tests unitaires de la logique
-└── node-red/
+└── nodered/
     ├── flows.json             ← flow Node-RED de l'IHM (à importer)
     └── README.md              ← installation et contenu du flow
 ```
@@ -107,7 +109,7 @@ flowchart TB
     SV["server.py<br/><i>transport Modbus TCP + boucle de cycle</i>"]
     CL["client.py<br/><i>client de test</i>"]
     TS["tests/test_automate.py<br/><i>tests sans réseau</i>"]
-    NR["node-red/flows.json<br/><i>IHM (reprend les mêmes adresses)</i>"]
+    NR["nodered/flows.json<br/><i>IHM (reprend les mêmes adresses)</i>"]
 
     MM --> AU
     MM --> SV
@@ -377,7 +379,7 @@ flowchart LR
 
 ## 7. L'IHM de supervision Node-RED
 
-### 7.1 Structure du flow (`node-red/flows.json`)
+### 7.1 Structure du flow (`nodered/flows.json`)
 
 ```mermaid
 flowchart LR
@@ -483,13 +485,13 @@ npm.cmd install node-red-contrib-modbus @flowfuse/node-red-dashboard
 ```
 
 Il faut ensuite importer l'IHM : lancer Node-RED, ouvrir http://localhost:1880,
-puis menu ☰ → **Import** → `node-red/flows.json` → **Import** → **Deploy**.
-Plus de détails dans [node-red/README.md](node-red/README.md).
+puis menu ☰ → **Import** → `nodered/flows.json` → **Import** → **Deploy**.
+Plus de détails dans [nodered/README.md](nodered/README.md).
 
 ### 8.3 Lancement
 
 ```powershell
-uv run python server.py     # terminal 1 : l'automate
+uv run python plc/server.py     # terminal 1 : l'automate
 node-red.cmd                # terminal 2 : l'IHM
 ```
 
@@ -498,13 +500,13 @@ Puis ouvrir **http://localhost:1880/dashboard/verin**.
 ### 8.4 Test sans IHM
 
 ```powershell
-uv run python server.py     # terminal 1
-uv run python client.py     # terminal 2 : un cycle automatique puis arrêt
+uv run python plc/server.py     # terminal 1
+uv run python plc/client.py     # terminal 2 : un cycle automatique puis arrêt
 ```
 
 > Ne pas lancer `client.py` en même temps que l'IHM, car les deux écriraient
 > dans les mêmes coils. `server.py` et `client.py` acceptent un numéro de port
-> en argument (ex. `uv run python server.py 5020`).
+> en argument (ex. `uv run python plc/server.py 5020`).
 
 ---
 
@@ -531,6 +533,18 @@ dépendent ni de Modbus ni de Node-RED.
 | `test_blocage_mecanique`                           | Détection du vérin bloqué                                           |
 | `test_pression_basse_declenche_timeout_sortie`     | Pression basse : B2 non atteint à temps → défaut                    |
 | `test_rearmement_puis_redemarrage`                 | Après réarmement, retour au repos puis redémarrage possible         |
+
+### Qualité du code (Ruff)
+
+Le code Python est formaté et vérifié avec [Ruff](https://docs.astral.sh/ruff/)
+(installé en dépendance de développement par `uv sync`). Avant chaque commit :
+
+```powershell
+uv run ruff format .     # mise en forme automatique
+uv run ruff check .      # détection d'erreurs et d'imports inutiles
+```
+
+La configuration (longueur de ligne, règles activées) est dans `pyproject.toml`.
 
 ---
 
@@ -598,7 +612,7 @@ l'automate simulé du poste uniquement**.
 ### 12.3 Exemples
 
 ```powershell
-# L'automate doit tourner (uv run python server.py)
+# L'automate doit tourner (uv run python plc/server.py)
 uv run python cli/modbus_audit.py identify                 # reconnaissance
 uv run python cli/modbus_audit.py read --watch             # espionnage continu
 uv run python cli/modbus_audit.py write coil 5 1 --yes     # arrêt d'urgence forcé
@@ -625,7 +639,7 @@ branché sur le réseau, laisse passer les trames et les affiche décodées :
 
 ```powershell
 # Terminal 1 : l'automate
-uv run python server.py
+uv run python plc/server.py
 
 # Terminal 2 : le relais espion (écoute 5020, relaie vers l'automate 502)
 uv run python cli/modbus_espion.py
@@ -645,7 +659,7 @@ trames sont aussi enregistrées dans `docs/captures/trames.txt`.
 L'analyse complète des scénarios, l'observation des trames et les
 contre-mesures sont détaillées dans [docs/analyse-risques.md](docs/analyse-risques.md).
 La contre-mesure du **bornage des consignes** est déjà implémentée dans
-l'automate (voir [`server.py`](server.py), fonction `lire_parametres`).
+l'automate (voir [`server.py`](plc/server.py), fonction `lire_parametres`).
 
 ---
 
