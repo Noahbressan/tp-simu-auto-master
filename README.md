@@ -24,8 +24,10 @@ fait que lire et écrire des coils et des registres.
 9. [Tests](#9-tests)
 10. [Scénarios de démonstration](#10-scénarios-de-démonstration)
 11. [Choix techniques](#11-choix-techniques)
-12. [Utilisation de l'IA](#12-utilisation-de-lia)
-13. [Licence](#13-licence)
+12. [Sécurité cyber et script d'audit](#12-sécurité-cyber-et-script-daudit)
+13. [Cadre éthique et légal](#13-cadre-éthique-et-légal)
+14. [Utilisation de l'IA](#14-utilisation-de-lia)
+15. [Licence](#15-licence)
 
 ---
 
@@ -62,6 +64,7 @@ flowchart LR
 | Communication             | Modbus TCP (port 502, esclave 1)| Seul moyen d'échange entre l'IHM et l'automate                       |
 | IHM de supervision        | Node-RED 5 + Dashboard 2.0      | Synoptique, commandes, alarmes, journal, tendance, réglages          |
 | Client de test            | Python (`client.py`)            | Test en ligne de commande : un cycle automatique puis arrêt          |
+| Script d'audit cyber      | Python (`cli/modbus_audit.py`)  | Démontre qu'un poste non autorisé peut lire et écrire l'automate      |
 | Tests unitaires           | `unittest`                      | Vérification de la logique de l'automate, sans réseau                |
 
 ---
@@ -78,6 +81,11 @@ tp-simu-auto/
 ├── src/tp_simu_auto/
 │   ├── modbus_map.py          ← table d'échange Modbus (adresses, échelles)
 │   └── automate.py            ← modèle du vérin + logique de commande
+├── cli/
+│   └── modbus_audit.py        ← script d'audit / sensibilisation cyber
+├── docs/
+│   ├── cartographie-memoire.md ← référence d'adressage Modbus
+│   └── analyse-risques.md      ← scénarios d'attaque et contre-mesures
 ├── tests/
 │   └── test_automate.py       ← tests unitaires de la logique
 └── node-red/
@@ -559,9 +567,63 @@ besoin, puis **Acquitter / Réarmer** et relancer un **Départ**.
 
 ---
 
-## 12. Utilisation de l'IA
+## 12. Sécurité cyber et script d'audit
 
-### 12.1 Déclaration
+Modbus TCP n'offre **ni authentification, ni chiffrement, ni contrôle de
+l'origine** des requêtes : l'automate répond à n'importe quel poste du réseau.
+Le script [`cli/modbus_audit.py`](cli/modbus_audit.py) le démontre **sur
+l'automate simulé du poste uniquement**.
+
+### 12.1 Les quatre sous-commandes
+
+| Commande  | Effet | Risque illustré |
+|-----------|-------|-----------------|
+| `identify`| Sonde les adresses qui répondent dans chaque bloc, sans documentation | Reconnaissance |
+| `read`    | Lit toutes les variables ; `--watch` pour un suivi continu | Confidentialité (espionnage) |
+| `write`   | Écrit une bobine ou un registre | Intégrité (consigne modifiée, arrêt forcé) |
+| `report`  | Produit un résumé Markdown des constats et des contre-mesures | Restitution |
+
+### 12.2 Garde-fous intégrés
+
+- **Liste blanche** : cible `127.0.0.1` par défaut ; toute autre adresse est
+  refusée sauf si elle est ajoutée par `--allow` (réseau de TP).
+- **Confirmation** avant chaque écriture (`--yes` pour automatiser une démo).
+- **Journalisation horodatée** de chaque action dans `docs/audit.log`.
+
+### 12.3 Exemples
+
+```powershell
+# L'automate doit tourner (uv run python server.py)
+uv run python cli/modbus_audit.py identify                 # reconnaissance
+uv run python cli/modbus_audit.py read --watch             # espionnage continu
+uv run python cli/modbus_audit.py write coil 5 1 --yes     # arrêt d'urgence forcé
+uv run python cli/modbus_audit.py report                   # rapport Markdown
+```
+
+L'analyse complète des scénarios, une capture Wireshark à réaliser et les
+contre-mesures sont détaillées dans [docs/analyse-risques.md](docs/analyse-risques.md).
+La contre-mesure du **bornage des consignes** est déjà implémentée dans
+l'automate (voir [`server.py`](server.py), fonction `lire_parametres`).
+
+---
+
+## 13. Cadre éthique et légal
+
+Accéder ou se maintenir sans autorisation dans un système de traitement
+automatisé de données, ou en fausser le fonctionnement, est un **délit en
+France** (articles 323-1 à 323-3 du Code pénal), y compris sur le réseau de
+l'université.
+
+Le script d'audit ne doit cibler **que l'automate simulé de ce projet**, sur
+votre propre poste ou sur le réseau isolé de la salle de TP. Il intègre pour
+cela une liste blanche d'adresses et refuse toute autre cible. N'utilisez ces
+outils que dans ce cadre pédagogique encadré.
+
+---
+
+## 14. Utilisation de l'IA
+
+### 14.1 Déclaration
 
 | Élément                | Valeur                                                                 |
 |------------------------|------------------------------------------------------------------------|
@@ -571,7 +633,7 @@ besoin, puis **Acquitter / Réarmer** et relancer un **Départ**.
 | Période d'utilisation  | du 15/09/2026 au 30/11/2026                                            |
 | Traçabilité            | Commits marqués `Co-Authored-By: Claude`                               |
 
-### 12.2 Utilisation étape par étape
+### 14.2 Utilisation étape par étape
 
 Claude a été utilisé comme **assistant** sur certaines étapes. Le projet
 (automate simulé, IHM Node-RED, installation, dépôt GitHub) est mon travail.
@@ -591,7 +653,7 @@ le poste (automate + IHM + tests unitaires) avant d'être intégré au dépôt.
 
 ---
 
-## 13. Licence
+## 15. Licence
 
 Ce projet est distribué sous licence **MIT** : il peut être réutilisé, modifié
 et redistribué librement, à condition de conserver la mention de l'auteur et
