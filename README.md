@@ -69,7 +69,7 @@ flowchart LR
 | IHM de supervision        | Node-RED 5 + Dashboard 2.0      | Synoptique, commandes, alarmes, journal, tendance, réglages          |
 | Client de test            | Python (`client.py`)            | Test en ligne de commande : un cycle automatique puis arrêt          |
 | Script d'audit cyber      | Python (`cli/modbus_audit.py`)  | Démontre qu'un poste non autorisé peut lire et écrire l'automate      |
-| Tests unitaires           | `unittest`                      | Vérification de la logique de l'automate, sans réseau                |
+| Tests unitaires           | `pytest` (tests `unittest`)     | Vérification de la logique de l'automate, sans réseau                |
 
 ---
 
@@ -398,7 +398,7 @@ flowchart LR
 
 | Nœud                      | Type                | Rôle                                                                 |
 |---------------------------|---------------------|----------------------------------------------------------------------|
-| Automate (server.py)      | `modbus-client`     | Connexion TCP à 127.0.0.1:502                                        |
+| Automate (plc/server.py)  | `modbus-client`     | Connexion TCP à 127.0.0.1:502                                        |
 | Coils / DI / IR / HR      | `modbus-read`       | Lectures cycliques de toute la table                                 |
 | topic = …                 | `change`            | Étiquette chaque lecture pour le modèle                              |
 | Toutes les secondes       | `inject`            | Horloge de surveillance de la communication                          |
@@ -704,6 +704,7 @@ Claude a été utilisé comme **assistant** sur certaines étapes. Le projet
 | Compréhension du projet               | Questions sur le fonctionnement de Node-RED et du flow                   | Explications                                                          |
 | Script d'audit cyber (CLI)            | Choix de la démonstration, tests sur mon automate                        | Aide à l'écriture du script `cli/modbus_audit.py` et de ses garde-fous |
 | Capture des trames sans Wireshark     | Contrainte du poste de l'école (pas de droits admin), réalisation de la capture | Proposition de l'**alternative** (relais Python `modbus_espion.py`) face à l'impossibilité d'installer Wireshark |
+| Mise en conformité avec le guide      | Lecture du guide du professeur, choix des points à corriger, vérification | Comparaison projet / cahier des charges ; aide à la réorganisation (`plc/`, `nodered/`), cartographie mémoire, analyse de risques, ajout de Ruff et pytest |
 | Consignes d'évaluation                | Transmission des consignes du professeur                                 | Aide à la rédaction de cette section                                  |
 
 Tout ce qui a été produit avec l'aide de l'IA a été relu, lancé et testé sur
