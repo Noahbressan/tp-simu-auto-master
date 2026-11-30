@@ -430,7 +430,7 @@ Adresse : **http://localhost:1880/dashboard/verin**
 
 | Zone              | Contenu                                                                                 |
 |-------------------|-----------------------------------------------------------------------------------------|
-| Bandeau           | État de la communication, mode, état machine, horloge, alarme en cours                  |
+| Bandeau           | État de la communication, mode, état machine, horloge, alarme en cours, lien « ⚙ Éditeur Node-RED » (ouvre l'éditeur dans un nouvel onglet) |
 | Synoptique animé  | Vérin, capteurs B1/B2, distributeur 5/3, conduites sous pression ; barre de position verte en sortie, rouge en rentrée ; « HAUTEUR MAX / MIN » clignotant en butée |
 | Commande          | Choix AUTO / MANUEL, départ et arrêt de cycle, Grafcet animé, boutons de déplacement manuel à action maintenue, arrêt d'urgence, acquittement / réarmement |
 | Alarmes           | Liste des alarmes, clignotantes tant qu'elles ne sont pas acquittées                    |
