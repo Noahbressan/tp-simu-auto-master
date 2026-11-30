@@ -67,6 +67,23 @@ sans chiffrement ni identifiant d'émetteur : n'importe quel équipement sur le
 chemin peut lire — et donc rejouer — la commande. Les trames sont aussi
 enregistrées dans `docs/captures/trames.txt`.
 
+### Capture obtenue sur le poste
+
+L'option B a été réalisée sur un poste **sans droits administrateur** (Wireshark
+ne pouvait pas être installé). La capture ci-dessous montre le relais en action
+pendant l'écriture `write coil 5 1` :
+
+![Trame Write Single Coil interceptée par le relais](captures/espion-trame-write-coil.png)
+
+On lit directement, dans la trame `00 01 00 00 00 06 01 05 00 05 ff 00` :
+
+- `05` : code fonction **5 (Write Single Coil)** ;
+- `00 05` : l'**adresse 5**, c'est-à-dire le coil d'arrêt d'urgence ;
+- `ff 00` : la **valeur ON (1)**.
+
+Aucun mot de passe, aucun chiffrement : la preuve que le protocole est
+vulnérable à l'écoute et à la falsification.
+
 ## 4. Contre-mesures
 
 | Contre-mesure | Principe | Niveau |

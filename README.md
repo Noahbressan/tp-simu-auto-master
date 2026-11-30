@@ -601,9 +601,42 @@ uv run python cli/modbus_audit.py write coil 5 1 --yes     # arrêt d'urgence fo
 uv run python cli/modbus_audit.py report                   # rapport Markdown
 ```
 
-Pour **voir les trames circuler en clair** sans installer Wireshark, le relais
-[`cli/modbus_espion.py`](cli/modbus_espion.py) s'intercale entre le script et
-l'automate et affiche chaque trame décodée (voir l'analyse de risques).
+### 12.4 Observer les trames sans Wireshark (alternative au poste de TP)
+
+Le cahier des charges demande de capturer une trame d'écriture pour montrer
+qu'elle circule en clair. La méthode classique, **Wireshark**, exige des droits
+administrateur pour installer le logiciel et son pilote de capture (Npcap) —
+impossible sur un poste de l'école verrouillé.
+
+L'alternative retenue est un **relais Modbus écrit en Python**,
+[`cli/modbus_espion.py`](cli/modbus_espion.py), qui ne nécessite **aucune
+installation**. Il se place entre le script et l'automate, comme un équipement
+branché sur le réseau, laisse passer les trames et les affiche décodées :
+
+```
+   client  --->  modbus_espion.py (affiche tout)  --->  automate
+```
+
+**Marche à suivre** (trois terminaux, dans le dossier du projet) :
+
+```powershell
+# Terminal 1 : l'automate
+uv run python server.py
+
+# Terminal 2 : le relais espion (écoute 5020, relaie vers l'automate 502)
+uv run python cli/modbus_espion.py
+
+# Terminal 3 : une écriture qui passe PAR le relais
+uv run python cli/modbus_audit.py --port 5020 write coil 5 1 --yes
+```
+
+Le terminal 2 affiche alors la trame interceptée :
+
+![Trame Write Single Coil interceptée par le relais](docs/captures/espion-trame-write-coil.png)
+
+On y lit en clair le code fonction (5 = Write Single Coil), l'adresse (5 =
+arrêt d'urgence) et la valeur (ON) : ni chiffrement, ni mot de passe. Les
+trames sont aussi enregistrées dans `docs/captures/trames.txt`.
 
 L'analyse complète des scénarios, l'observation des trames et les
 contre-mesures sont détaillées dans [docs/analyse-risques.md](docs/analyse-risques.md).
@@ -651,6 +684,8 @@ Claude a été utilisé comme **assistant** sur certaines étapes. Le projet
 | Documentation (README)                | Contenu du projet, demande d'un README détaillé, relecture               | Aide à la rédaction et à la mise en forme (diagrammes, tableaux)      |
 | IHM : lien vers l'éditeur Node-RED    | Idée de la fonctionnalité, vérification sur le dashboard                 | Aide à l'ajout du bouton dans le bandeau                              |
 | Compréhension du projet               | Questions sur le fonctionnement de Node-RED et du flow                   | Explications                                                          |
+| Script d'audit cyber (CLI)            | Choix de la démonstration, tests sur mon automate                        | Aide à l'écriture du script `cli/modbus_audit.py` et de ses garde-fous |
+| Capture des trames sans Wireshark     | Contrainte du poste de l'école (pas de droits admin), réalisation de la capture | Proposition de l'**alternative** (relais Python `modbus_espion.py`) face à l'impossibilité d'installer Wireshark |
 | Consignes d'évaluation                | Transmission des consignes du professeur                                 | Aide à la rédaction de cette section                                  |
 
 Tout ce qui a été produit avec l'aide de l'IA a été relu, lancé et testé sur
