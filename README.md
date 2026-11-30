@@ -1,5 +1,9 @@
 # tp-simu-auto — Simulation d'un automate pilotant un vérin pneumatique
 
+> **Auteur** : Noah Bressan
+> **Formation** : BUT GEII 3 — *Python et cybersécurité pour l'industrie*
+> **Enseignant** : Philippe Mondou · **Année** : 2026
+
 Ce projet simule un **automate programmable (API / PLC)** qui commande un
 **vérin pneumatique double effet Festo**. L'automate est exposé sur le réseau
 en **Modbus TCP**, et une **IHM de supervision Node-RED** permet de le piloter
