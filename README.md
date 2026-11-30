@@ -24,6 +24,8 @@ fait que lire et écrire des coils et des registres.
 9. [Tests](#9-tests)
 10. [Scénarios de démonstration](#10-scénarios-de-démonstration)
 11. [Choix techniques](#11-choix-techniques)
+12. [Utilisation de l'IA](#12-utilisation-de-lia)
+13. [Licence](#13-licence)
 
 ---
 
@@ -554,3 +556,43 @@ besoin, puis **Acquitter / Réarmer** et relancer un **Départ**.
 | Détection de blocage en plus des timeouts          | Le blocage est signalé en 1 s au lieu d'attendre la fin du temps maximal                            |
 | Minimum de 1 s imposé aux temps maximaux           | Un mauvais réglage depuis l'IHM ne peut pas mettre la machine en défaut permanent                   |
 | Cycle automate fixe de 200 ms                      | Comportement déterministe, proche du temps de cycle d'un automate                                   |
+
+---
+
+## 12. Utilisation de l'IA
+
+### 12.1 Déclaration
+
+| Élément                | Valeur                                                                 |
+|------------------------|------------------------------------------------------------------------|
+| Outil                  | **Claude** (Anthropic), utilisé via **Claude Code** dans VS Code       |
+| Modèle                 | Claude Opus 5.5                                                        |
+| Contrat / abonnement   | **Claude Pro**                                                         |
+| Période d'utilisation  | du 26/11/2026 au 30/11/2026                                            |
+| Traçabilité            | Commits marqués `Co-Authored-By: Claude`                               |
+
+### 12.2 Utilisation étape par étape
+
+Claude a été utilisé comme **assistant** sur certaines étapes. Le projet
+(automate simulé, IHM Node-RED, installation, dépôt GitHub) est mon travail.
+
+| Étape du projet                       | Mon travail                                                              | Aide de Claude                                                        |
+|---------------------------------------|--------------------------------------------------------------------------|-----------------------------------------------------------------------|
+| Démarrage du projet                   | Analyse du sujet, choix de la démarche                                   | Aiguillage sur le sujet au départ, à partir du squelette du projet    |
+| Automate simulé et flow Node-RED      | Développement du projet                                                  | —                                                                     |
+| Installation et lancement             | Installation de Git, uv, Node.js et Node-RED ; mise en route du projet   | Rappel des commandes à taper et de leur ordre                         |
+| Documentation (README)                | Contenu du projet, demande d'un README détaillé, relecture               | Aide à la rédaction et à la mise en forme (diagrammes, tableaux)      |
+| IHM : lien vers l'éditeur Node-RED    | Idée de la fonctionnalité, vérification sur le dashboard                 | Aide à l'ajout du bouton dans le bandeau                              |
+| Compréhension du projet               | Questions sur le fonctionnement de Node-RED et du flow                   | Explications                                                          |
+| Consignes d'évaluation                | Transmission des consignes du professeur                                 | Aide à la rédaction de cette section                                  |
+
+Tout ce qui a été produit avec l'aide de l'IA a été relu, lancé et testé sur
+le poste (automate + IHM + tests unitaires) avant d'être intégré au dépôt.
+
+---
+
+## 13. Licence
+
+Ce projet est distribué sous licence **MIT** : il peut être réutilisé, modifié
+et redistribué librement, à condition de conserver la mention de l'auteur et
+le texte de la licence. Voir le fichier [LICENSE](LICENSE).
