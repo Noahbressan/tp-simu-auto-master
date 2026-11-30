@@ -568,7 +568,7 @@ besoin, puis **Acquitter / Réarmer** et relancer un **Départ**.
 | Outil                  | **Claude** (Anthropic), utilisé via **Claude Code** dans VS Code       |
 | Modèle                 | Claude Opus 5.5                                                        |
 | Contrat / abonnement   | **Claude Pro**                                                         |
-| Période d'utilisation  | du 26/11/2026 au 30/11/2026                                            |
+| Période d'utilisation  | du 15/09/2026 au 30/11/2026                                            |
 | Traçabilité            | Commits marqués `Co-Authored-By: Claude`                               |
 
 ### 12.2 Utilisation étape par étape
@@ -579,7 +579,7 @@ Claude a été utilisé comme **assistant** sur certaines étapes. Le projet
 | Étape du projet                       | Mon travail                                                              | Aide de Claude                                                        |
 |---------------------------------------|--------------------------------------------------------------------------|-----------------------------------------------------------------------|
 | Démarrage du projet                   | Analyse du sujet, choix de la démarche                                   | Aiguillage sur le sujet au départ, à partir du squelette du projet    |
-| Automate simulé et flow Node-RED      | Développement du projet                                                  | —                                                                     |
+| Automate simulé et flow Node-RED      | Développement du projet                                                  | Aide pour améliorer certains points et simplifier le code             |
 | Installation et lancement             | Installation de Git, uv, Node.js et Node-RED ; mise en route du projet   | Rappel des commandes à taper et de leur ordre                         |
 | Documentation (README)                | Contenu du projet, demande d'un README détaillé, relecture               | Aide à la rédaction et à la mise en forme (diagrammes, tableaux)      |
 | IHM : lien vers l'éditeur Node-RED    | Idée de la fonctionnalité, vérification sur le dashboard                 | Aide à l'ajout du bouton dans le bandeau                              |
