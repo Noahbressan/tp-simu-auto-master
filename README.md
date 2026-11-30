@@ -513,7 +513,7 @@ uv run python plc/client.py     # terminal 2 : un cycle automatique puis arrêt
 ## 9. Tests
 
 ```powershell
-uv run python -m unittest discover -s tests
+uv run pytest
 ```
 
 Les tests appellent directement `Automate.step()` avec un pas de 0,1 s, sans
