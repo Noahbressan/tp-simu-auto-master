@@ -92,6 +92,7 @@ tp-simu-auto/
 ├── docs/
 │   ├── cartographie-memoire.md ← référence d'adressage Modbus
 │   ├── analyse-risques.md      ← scénarios d'attaque et contre-mesures
+│   ├── demo.md                 ← déroulé de la démonstration orale
 │   └── captures/               ← captures d'écran (preuve des trames en clair)
 ├── tests/
 │   └── test_automate.py       ← tests unitaires de la logique
