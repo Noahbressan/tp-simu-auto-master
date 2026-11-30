@@ -25,19 +25,47 @@ Le scénario 4 illustre à la fois le risque **et** la contre-mesure embarquée 
 l'écriture est acceptée par le protocole, mais l'automate ramène la valeur à un
 minimum sûr, ce qui empêche la mise en défaut permanente.
 
-## 3. Capture Wireshark
+## 3. Observation des trames en clair
 
-> **À réaliser pour la démonstration.** Lancer Wireshark sur l'interface de
-> bouclage (`Npcap Loopback` / `lo`), filtre `modbus` ou `tcp.port == 502`,
-> puis exécuter une écriture :
->
-> ```
-> uv run python cli/modbus_audit.py write coil 5 1 --yes
-> ```
->
-> Dans la trame **Write Single Coil (FC 05)**, l'adresse et la valeur
-> apparaissent **en clair** : aucun chiffrement, aucun identifiant d'émetteur.
-> Enregistrer la capture dans `docs/captures/`.
+Deux moyens de montrer que le trafic Modbus circule sans chiffrement.
+
+### Option A — Wireshark
+
+Lancer Wireshark sur l'interface de bouclage (« Adapter for loopback traffic
+capture »), filtre `modbus` ou `tcp.port == 502`, puis exécuter une écriture.
+Nécessite des droits administrateur pour installer Wireshark et Npcap.
+
+### Option B — relais Python (sans installation)
+
+Quand le poste n'autorise aucune installation, le script
+[`cli/modbus_espion.py`](../cli/modbus_espion.py) joue le rôle d'un équipement
+placé sur le chemin réseau. Il écoute sur un port, relaie vers l'automate et
+**affiche chaque trame en clair** :
+
+```
+# Terminal 1 : l'automate
+uv run python server.py
+
+# Terminal 2 : le relais (écoute 5020, relaie vers l'automate 502)
+uv run python cli/modbus_espion.py
+
+# Terminal 3 : une écriture qui passe PAR le relais
+uv run python cli/modbus_audit.py --port 5020 write coil 5 1 --yes
+```
+
+Le relais affiche alors :
+
+```
+CLIENT -> AUTOMATE
+  hex  : 00 01 00 00 00 06 01 05 00 05 ff 00
+  FC 5 = Write Single Coil
+  adresse=5  valeur=0xff00 -> ON (1)
+```
+
+L'adresse (5 = arrêt d'urgence) et la valeur (ON) apparaissent **en clair**,
+sans chiffrement ni identifiant d'émetteur : n'importe quel équipement sur le
+chemin peut lire — et donc rejouer — la commande. Les trames sont aussi
+enregistrées dans `docs/captures/trames.txt`.
 
 ## 4. Contre-mesures
 

@@ -82,7 +82,8 @@ tp-simu-auto/
 │   ├── modbus_map.py          ← table d'échange Modbus (adresses, échelles)
 │   └── automate.py            ← modèle du vérin + logique de commande
 ├── cli/
-│   └── modbus_audit.py        ← script d'audit / sensibilisation cyber
+│   ├── modbus_audit.py        ← script d'audit / sensibilisation cyber
+│   └── modbus_espion.py       ← relais qui affiche les trames Modbus en clair
 ├── docs/
 │   ├── cartographie-memoire.md ← référence d'adressage Modbus
 │   └── analyse-risques.md      ← scénarios d'attaque et contre-mesures
@@ -600,7 +601,11 @@ uv run python cli/modbus_audit.py write coil 5 1 --yes     # arrêt d'urgence fo
 uv run python cli/modbus_audit.py report                   # rapport Markdown
 ```
 
-L'analyse complète des scénarios, une capture Wireshark à réaliser et les
+Pour **voir les trames circuler en clair** sans installer Wireshark, le relais
+[`cli/modbus_espion.py`](cli/modbus_espion.py) s'intercale entre le script et
+l'automate et affiche chaque trame décodée (voir l'analyse de risques).
+
+L'analyse complète des scénarios, l'observation des trames et les
 contre-mesures sont détaillées dans [docs/analyse-risques.md](docs/analyse-risques.md).
 La contre-mesure du **bornage des consignes** est déjà implémentée dans
 l'automate (voir [`server.py`](server.py), fonction `lire_parametres`).
