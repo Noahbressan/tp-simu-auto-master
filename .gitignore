@@ -12,3 +12,7 @@ wheels/
 
 # Journaux de test
 *.log
+
+# Journaux et rapports generes par le script d'audit
+docs/audit.log
+docs/rapport-audit.md
